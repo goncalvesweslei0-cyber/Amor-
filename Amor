@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Universo ❤️</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      overflow:hidden;
+      height:100vh;
+      background:radial-gradient(circle at center,#120018,#000);
+      font-family:'Arial',sans-serif;
+      color:white;
+    }
+
+    /* Estrelas */
+    .stars{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+      background-size:50px 50px,100px 100px;
+      background-position:0 0,25px 25px;
+      animation:twinkle 6s linear infinite;
+      opacity:.6;
+    }
+    @keyframes twinkle{
+      0%{opacity:.4}
+      50%{opacity:1}
+      100%{opacity:.4}
+    }
+
+    /* Sol */
+    .sun{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:90px;
+      height:90px;
+      margin:-45px;
+      border-radius:50%;
+      background:radial-gradient(circle,#ffe066,#ffb703,#ff8800);
+      box-shadow:0 0 40px #ffb703,0 0 80px #ff8800;
+      z-index:5;
+    }
+
+    /* Texto central */
+    .center-text{
+      position:absolute;
+      top:calc(50% + 80px);
+      left:50%;
+      transform:translateX(-50%);
+      text-align:center;
+      z-index:6;
+      text-shadow:0 0 10px #ff4da6;
+    }
+    .center-text h1{
+      font-size:1.6rem;
+      color:#ff66b3;
+      margin-bottom:5px;
+    }
+    .center-text p{
+      font-size:1rem;
+      color:#ffd6eb;
+    }
+
+    /* Órbitas */
+    .orbit{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform-origin:center center;
+      animation:spin linear infinite;
+    }
+    @keyframes spin{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    .planet{
+      position:absolute;
+      color:#fff;
+      font-weight:bold;
+      text-shadow:0 0 10px #ff4da6,0 0 20px #ff4da6;
+      white-space:nowrap;
+      font-size:1rem;
+    }
+
+    /* Corações */
+    .heart{
+      position:absolute;
+      color:#ff4da6;
+      font-size:1.2rem;
+      animation:float 6s linear infinite;
+      opacity:.8;
+    }
+    @keyframes float{
+      from{transform:translateY(100vh) scale(.5);opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-10vh) scale(1.2);opacity:0}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="sun"></div>
+
+  <div class="center-text">
+    <h1>❤️ Meu Universo ❤️</h1>
+    <p>Você é o centro de tudo ✨</p>
+  </div>
+
+  <script>
+    const words = [
+      "Linda","Meu Amor","Minha Vida","Meu Mundo",
+      "Minha Princesa","Perfeita","Meu Coração",
+      "Minha Estrela","Meu Sorriso","Meu Porto Seguro",
+      "Amor da Minha Vida","Minha Rainha","Eu Te Amo",
+      "Para Sempre","Minha Felicidade","Minha Paz",
+      "Meu Destino","Meu Tudo","Meu Sol","Minha Lua"
+    ];
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+
+    words.forEach((word, i) => {
+      const orbit = document.createElement('div');
+      orbit.className = 'orbit';
+
+      const radius = 110 + (i % 5) * 55;
+      const speed = 20 + (i % 5) * 6;
+
+      orbit.style.width = radius * 2 + 'px';
+      orbit.style.height = radius * 2 + 'px';
+      orbit.style.marginLeft = -radius + 'px';
+      orbit.style.marginTop = -radius + 'px';
+      orbit.style.animationDuration = speed + 's';
+
+      const planet = document.createElement('div');
+      planet.className = 'planet';
+      planet.innerText = word;
+
+      const angle = (i / words.length) * Math.PI * 2;
+      planet.style.left = radius + Math.cos(angle) * radius + 'px';
+      planet.style.top  = radius + Math.sin(angle) * radius + 'px';
+
+      orbit.appendChild(planet);
+      document.body.appendChild(orbit);
+    });
+
+    // Corações flutuando
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (4 + Math.random()*4) + 's';
+      heart.style.fontSize = (16 + Math.random()*20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(),8000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
